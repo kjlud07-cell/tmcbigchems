@@ -5,6 +5,7 @@ function showScreen(screenId) {
 
 function goHome() {
   document.querySelectorAll('input').forEach(i => i.value = '');
+  document.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
   showScreen('main');
 }
 
