@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TMC Chemical Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- MAIN MENU -->
+  <div id="main" class="screen active">
+    <h1>TMC Chemical Calculator</h1>
+    <button onclick="showScreen('alkCal')">Alkalinity, Calcium, &amp; SI</button>
+    <button onclick="showScreen('chlorineInc')">Chlorine Increase</button>
+    <button onclick="showScreen('chlorineDec')">Chlorine Decrease</button>
+    <button onclick="showScreen('cyaInc')">Cyanuric Increase</button>
+    <button onclick="showScreen('phInc')">pH Increase</button>
+    <button onclick="showScreen('phDec')">pH Decrease</button>
+    <button onclick="showScreen('disclaimer')">DISCLAIMER</button>
+  </div>
+
+  <!-- ALKALINITY, CALCIUM, SI -->
+  <div id="alkCal" class="screen">
+    <div class="header">
+      <button onclick="goHome()">←</button>
+      <h2>Alkalinity &amp; Calcium</h2>
+    </div>
+    <div class="form-group">
+      <label for="acPool">Pool:</label>
+      <select id="acPool"><option>Lap</option><option>Leisure</option><option>Upper</option><option>Lower</option></select>
+    </div>
+    <div class="form-group"><label for="acPh">pH:</label><input type="number" step="any" id="acPh"></div>
+    <div class="form-group"><label for="acAlk">Alkalinity:</label><input type="number" step="any" id="acAlk"></div>
+    <div class="form-group"><label for="acCal">Calcium Hardness:</label><input type="number" step="any" id="acCal"></div>
+    <div class="form-group"><label for="acCya">Current Cyanuric:</label><input type="number" step="any" id="acCya"></div>
+    <div class="form-group"><label for="acTemp">Average Temp:</label><input type="number" step="any" id="acTemp"></div>
+    <button onclick="calculate('alkCal')">Calculate</button>
+  </div>
+
+  <!-- CHLORINE INCREASE -->
+  <div id="chlorineInc" class="screen">
+    <div class="header">
+      <button onclick="goHome()">←</button>
+      <h2>Chlorine Increase</h2>
+    </div>
+    <div class="form-group">
+      <label for="ciPool">Pool:</label>
+      <select id="ciPool"><option>Lap</option><option>Leisure</option><option>Upper</option><option>Lower</option></select>
+    </div>
+    <div class="form-group"><label for="ciInput">Free Chlorine:</label><input type="number" step="any" id="ciInput"></div>
+    <div class="form-group"><label for="tciInput">Target Free Cl:</label><input type="number" step="any" id="tciInput"></div>
+    <div class="form-group"><label for="concInput">% Concentration of Cal-Hypo (granular chlorine):</label><input type="number" step="any" id="concInput"></div>
+    <div class="form-group"><label for="bleachInput">OR % Concentration of Bleach:</label><input type="number" step="any" id="bleachInput"></div>
+    <button onclick="calculate('chlorineInc')">Calculate</button>
+  </div>
+
+  <!-- CHLORINE DECREASE -->
+  <div id="chlorineDec" class="screen">
+    <div class="header">
+      <button onclick="goHome()">←</button>
+      <h2>Chlorine Decrease</h2>
+    </div>
+    <div class="form-group">
+      <label for="cdPool">Pool:</label>
+      <select id="cdPool"><option>Lap</option><option>Leisure</option><option>Upper</option><option>Lower</option></select>
+    </div>
+    <div class="form-group"><label for="cdInput">Free Chlorine:</label><input type="number" step="any" id="cdInput"></div>
+    <div class="form-group"><label for="tcdInput">Target Free Cl:</label><input type="number" step="any" id="tcdInput"></div>
+    <button onclick="calculate('chlorineDec')">Calculate</button>
+  </div>
+
+  <!-- CYANURIC INCREASE -->
+  <div id="cyaInc" class="screen">
+    <div class="header">
+      <button onclick="goHome()">←</button>
+      <h2>Cyanuric Acid Increase</h2>
+    </div>
+    <div class="form-group">
+      <label for="cyaPool">Pool:</label>
+      <select id="cyaPool"><option>Upper</option><option>Lower</option></select>
+    </div>
+    <div class="form-group"><label for="cyaInput">Cyanuric Acid:</label><input type="number" step="any" id="cyaInput"></div>
+    <div class="form-group"><label for="tCyaInput">Target Cyanuric (usually 25/30):</label><input type="number" step="any" id="tCyaInput"></div>
+    <button onclick="calculate('cyaInc')">Calculate</button>
+  </div>
+
+  <!-- PH INCREASE -->
+  <div id="phInc" class="screen">
+    <div class="header">
+      <button onclick="goHome()">←</button>
+      <h2>pH Increase</h2>
+    </div>
+    <div class="disclaimer">
+      Disclaimer: please only use this pH calculator if you do not have the reagents to perform the Taylor acid/base demand test. The acid/base test allows you multiply how many drops it took you to get to target pH by the amount of chemical in the test booklet. Only use this calculator if those reagents are not available to you.
+    </div>
+    <div class="form-group">
+      <label for="phIncPool">Pool:</label>
+      <select id="phIncPool"><option>Lap</option><option>Leisure</option><option>Upper</option><option>Lower</option></select>
+    </div>
+    <div class="form-group"><label for="phIncInput">pH:</label><input type="number" step="any" id="phIncInput"></div>
+    <div class="form-group"><label for="targetPIncInput">Target pH:</label><input type="number" step="any" id="targetPIncInput"></div>
+    <button onclick="calculate('phInc')">Calculate</button>
+  </div>
+
+  <!-- PH DECREASE -->
+  <div id="phDec" class="screen">
+    <div class="header">
+      <button onclick="goHome()">←</button>
+      <h2>pH Decrease</h2>
+    </div>
+    <div class="disclaimer">
+      Disclaimer: please only use this pH calculator if you do not have the reagents to perform the Taylor acid/base demand test. The acid/base test allows you multiply how many drops it took you to get to target pH by the amount of chemical in the test booklet. Only use this calculator if those reagents are not available to you.
+    </div>
+    <div class="form-group">
+      <label for="phDecPool">Pool:</label>
+      <select id="phDecPool"><option>Lap</option><option>Leisure</option><option>Upper</option><option>Lower</option></select>
+    </div>
+    <div class="form-group"><label for="phDecInput">pH:</label><input type="number" step="any" id="phDecInput"></div>
+    <div class="form-group"><label for="targetPDecInput">Target pH:</label><input type="number" step="any" id="targetPDecInput"></div>
+    <button onclick="calculate('phDec')">Calculate</button>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div id="disclaimer" class="screen">
+    <div class="header">
+      <button onclick="goHome()">←</button>
+      <h2>Disclaimer</h2>
+    </div>
+    <div class="disclaimer">
+      Disclaimer: This is a simple calculator intended for SMALL issues and correcting alkalinity/calcium hardness/SI.<br><br>
+      If the pH/chlorine are ever unusual or out of the range mandated by the state/recommended by the City, if you are unsure of what to do, or if you need to add a lot of chemicals, please call Peter/a supervisor to consult first. If it is a big issue outside of alkalinity/calcium/SI, please do NOT rely solely on this calculator. Again, this calculator operates under the assumption that you are not making drastic changes.<br><br>
+      If this gives you errors/undefined, first ensure you are on the right pool &amp; reenter your numbers. If it still gives you that, you should call Peter/Steve/Brittnie, because the problem is bigger than you can fix alone.<br><br>
+      If you find any errors or have concerns, please tell KJ at (214)814-0101 :)
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results" class="screen">
+    <div class="header">
+      <button onclick="goHome()">←</button>
+      <h2 id="resultsHeader">Results</h2>
+    </div>
+    <div id="resultsContent" class="results-text"></div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
