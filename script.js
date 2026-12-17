@@ -340,7 +340,7 @@ function desalk(ph, tf, cf) {
 function calcalk(diff, pool) {
   if (pool === "Lap") return Math.floor(Math.min(Math.round(diff / 15), 2));
   if (pool === "Leisure" || pool === "Upper") return Math.floor(Math.min(Math.round(diff / 25), 2));
-  if (pool === "Lower") return Math.floor((diff * 1.2 / 10) * 1000) / 1000;
+  if (pool === "Lower") return Math.min(Math.floor((diff * 1.2 / 10) * 1000) / 1000, 10);
   return 0;
 }
 
@@ -358,6 +358,6 @@ function calccal(diff, pool) {
   if (pool === "Lap") return Math.floor(Math.min(Math.floor((diff * 21.06 / 500) * 100) / 100, 2));
   if (pool === "Leisure") return Math.floor(Math.min(Math.floor((diff * 12.6 / 500) * 100) / 100, 2));
   if (pool === "Upper") return Math.floor(Math.min(Math.floor((diff * 13.95 / 500) * 100) / 100, 2));
-  if (pool === "Lower") return Math.floor((diff * 0.774 / 10) * 100) / 100;
+  if (pool === "Lower") return Math.min(Math.floor((diff * 0.774 / 10) * 100) / 100, 10);
   return 0;
 }
