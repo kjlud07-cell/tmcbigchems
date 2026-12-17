@@ -308,7 +308,7 @@ function lowcsi(csi, ph, tf, af, cf, alk, cal, pool) {
   else if (pool === "Lower") lbs = Math.round(lbscal * 10 / 0.774);
   str += " This will raise the calcium hardness by " + lbs + " ppm.";
 
-  var alk2 = addalk(ph, tf, cal, pool, lbscal);
+  var alk2 = Math.min(100, addalk(ph, tf, cal, pool, lbscal));
   var alkdiff2 = alk2 - alk;
   var bagsalk2 = calcalk(alkdiff2, pool);
 
